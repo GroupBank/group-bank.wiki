@@ -1,6 +1,11 @@
-# Group Server's API
+**_Incomplete! Still in progress..._**
 
 This page describes the API provided by the [Group Server](https://github.com/GroupBank/group-server)
+
+## To Do
+
+- [ ] define what each type is
+- [ ] add requests/responses to create a new group
 
 ## Types
 
