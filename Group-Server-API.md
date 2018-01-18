@@ -74,16 +74,6 @@ Example of an error response,
       "message": "authentication failed"
     }
 
-## Summary of Operations
-
-The following table shows the parameters included in the payload of a request/response for each operation. The next sections explain each parameter with more detail.
-
-|Operations             |Request | Type | Response | Type |
-|:----------------------|:------:|:----:|:--------:|:----:|
-|Invite                 | *inviteeId <br/> invitedId <br/> invitedEmail* | ID <br/> ID <br/> String | ACK | - |
-|Join                   | *secret* | String | *invitation* | JSON |
-|Confirm Join           | *serverSignature* | Signature | *registration <br/> globalServerSignature* | JSON <br/> Signature |
-
 ## Invite Operation
 
 A registered user invites a new user (not registered) to join its group.
