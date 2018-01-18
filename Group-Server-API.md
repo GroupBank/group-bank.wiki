@@ -2,12 +2,13 @@
 
 This page describes the API provided by the [Group Server](https://github.com/GroupBank/group-server)
 
-## To Do
+# To Do
 
 - [ ] define what each type is
 - [ ] add requests/responses to create a new group
+- [ ] include diagrams
 
-## Types
+# Types
 
 - String
 - ID
@@ -15,9 +16,9 @@ This page describes the API provided by the [Group Server](https://github.com/Gr
 - JSON
 - Int
 
-## Requests/Responses
+# Requests/Responses
 
-#### Request
+### Request
 Must be a POST request. The parameters of the request are the following.
 
 |Parameter  |Type       |Description
@@ -41,7 +42,7 @@ Example with multiple values in the payload,
       "param2": "value2"
     }
 
-#### Response
+### Response
 The response is a JSON object. The returned object contains at least two parameters: a status code and a message, as shown below.
 
 |Parameter  |Type       |Description
@@ -74,11 +75,13 @@ Example of an error response,
       "message": "authentication failed"
     }
 
+# Inviting a new user
+
 ## Invite Operation
 
 A registered user invites a new user (not registered) to join its group.
 
-#### Request
+### Request
 
 The payload of an invite request contains multiple values. The table bellow describes each value.
 
@@ -100,7 +103,7 @@ Example,
       "invitedEmail": "email@example.com"
     }
 
-#### Response
+### Response
 
 The server does not need to send any explicit parameter. Therefore, it only sends an ACK, as shown bellow.
 
@@ -119,7 +122,7 @@ The server does not need to send any explicit parameter. Therefore, it only send
 
 A user that received an invitation code by email tries to join the group using that code.
 
-#### Request
+### Request
 
 The payload of an join request has a single value: a `secret`, of type String, which corresponds to the secret in the email sent by group server.
 
@@ -129,7 +132,7 @@ Example,
     signature: 90ASDJSDJ9023RJDFOA90JF0F
     payload: ASJD199DLASKD0128SD7AJDKB
 
-#### Response
+### Response
 
 The response to a join request contains multiple values. The table bellow describes each value.
 
@@ -168,7 +171,7 @@ Notice the commas used on the `invitation`'s value. They are used because the va
 
 A user confirms that it wants to join a group after the Group Server has accepted that user.
 
-#### Request
+### Request
 
 The payload of a confirm-join request has a single value: the `serverSignature`, of type Signature, which corresponds to invitation signed by the group server.
 
@@ -180,7 +183,7 @@ Example,
 
 The server should also inspect the request's `signature`.
 
-#### Response
+### Response
 
 The response to a confirm-join request contains multiple values. The table bellow describes each value.
 
