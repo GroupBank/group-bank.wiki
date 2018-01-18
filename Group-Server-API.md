@@ -77,6 +77,8 @@ Example of an error response,
 
 # Inviting a new user
 
+![invitation-diagram](https://github.com/GroupBank/group-bank/blob/master/images/invitation.svg)
+
 ## Invite Operation
 
 A registered user invites a new user (not registered) to join its group.
